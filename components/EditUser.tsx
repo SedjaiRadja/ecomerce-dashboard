@@ -9,7 +9,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import CustomForm from "@/components/ui/forms/form" 
+import CustomForm from "@/components/ui/forms/form-category" 
 const EditUser = () => {
   return (
   <SheetContent>
