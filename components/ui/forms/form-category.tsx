@@ -1,28 +1,30 @@
 "use client";
 
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-
+import { Category } from "./types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name is required"),
-
   slug: z.string().optional(),
-
   icon: z.string().optional(),
-
   color: z.string().optional(),
 });
 
 type FormValues = z.infer<typeof formSchema>;
 
-export default function CategoryForm() {
+type Props = {
+  category?: Category | null;
+  onSuccess?: () => void;
+};
+
+export default function CategoryForm({ category, onSuccess }: Props) {
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-
     defaultValues: {
       name: "",
       slug: "",
@@ -31,34 +33,66 @@ export default function CategoryForm() {
     },
   });
 
-  async function onSubmit(values: FormValues) {
-    const payload = {
-      name: values.name,
-      slug:
-        values.slug || values.name.toLowerCase().trim().replace(/\s+/g, "-"),
-      icon: values.icon,
-      color: values.color,
-    };
+  // fill form when editing
+  useEffect(() => {
+    if (category) {
+      form.reset({
+        name: category.name || "",
+        slug: category.slug || "",
+        icon: category.icon || "",
+        color: category.color || "#6366f1",
+      });
+    }
+  }, [category]);
 
-    const res = await fetch(
-      "http://localhost:3001/api/categories",
-      {
-        method: "POST",
+  async function onSubmit(values: FormValues) {
+    try {
+      const payload = {
+        name: values.name,
+        slug:
+          values.slug || values.name.toLowerCase().trim().replace(/\s+/g, "-"),
+        icon: values.icon,
+        color: values.color,
+      };
+
+      const url = category?._id
+        ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/categories/${category._id}`
+        : `${process.env.NEXT_PUBLIC_BASE_URL}/api/categories`;
+
+      const method = category?._id ? "PUT" : "POST";
+
+      const res = await fetch(url, {
+        method,
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(payload),
-      },
-    );
+      });
 
-    const data = await res.json();
+      const text = await res.text();
 
-    if (!res.ok) {
-      console.log("ERROR:", data);
-      return;
+      let data;
+      try {
+        data = text ? JSON.parse(text) : null;
+      } catch (e) {
+        console.error("JSON Parse Error:", e);
+        return;
+      }
+
+      if (!res.ok) {
+        console.error("API Error:", data);
+        return;
+      }
+
+      console.log("SUCCESS:", data);
+
+      form.reset();
+      window.location.reload();
+
+      if (onSuccess) onSuccess();
+    } catch (error) {
+      console.error("Fetch Error:", error);
     }
-
-    console.log("SUCCESS:", data);
   }
 
   return (
@@ -86,7 +120,9 @@ export default function CategoryForm() {
         <Input type="color" {...form.register("color")} />
       </div>
 
-      <Button type="submit">Add Category</Button>
+      <Button type="submit">
+        {category ? "Update Category" : "Add Category"}
+      </Button>
     </form>
   );
 }

@@ -38,7 +38,30 @@ type Category = {
   _id: string;
   name: string;
 };
-export default function EventForm() {
+type EventData = {
+  _id?: string;
+  title?: string;
+  category?: string;
+  description?: string;
+  overview?: string;
+  venue?: string;
+  location?: string;
+  date?: string;
+  time?: string;
+  organizer?: string;
+  agenda?: string[];
+  tags?: string[];
+  mode?: "online" | "offline" | "hybrid";
+};
+
+type Props = {
+  event?: EventData | null;
+  onSuccess?: () => void;
+};
+export default function EventForm({
+  event,
+  onSuccess,
+}: Props) {
   const [categories, setCategories] = useState<Category[]>([]);
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -58,6 +81,24 @@ export default function EventForm() {
       mode: "offline",
     },
   });
+  useEffect(() => {
+  if (!event) return;
+
+  form.reset({
+    title: event.title || "",
+    category: event.category || "",
+    description: event.description || "",
+    overview: event.overview || "",
+    venue: event.venue || "",
+    location: event.location || "",
+    date: event.date || "",
+    time: event.time || "",
+    organizer: event.organizer || "",
+    agenda: event.agenda?.join("\n") || "",
+    tags: event.tags?.join(", ") || "",
+    mode: event.mode || "offline",
+  });
+}, [event, form]);
   // ✅ fetch categories
   useEffect(() => {
     const fetchCategories = async () => {
@@ -84,8 +125,29 @@ export default function EventForm() {
         .filter(Boolean),
     };
 
-    console.log(payload);
+try {
+  const url = event?._id
+    ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/events/${event._id}`
+    : `${process.env.NEXT_PUBLIC_BASE_URL}/api/events`;
+
+  const method = event?._id ? "PUT" : "POST";
+
+  const res = await fetch(url, {
+    method,
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!res.ok) {
+    throw new Error("Failed");
   }
+
+  onSuccess?.();
+} catch (error) {
+  console.error(error);
+}  }
 
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 m-2">
@@ -184,7 +246,8 @@ Networking`}
         </select>
       </div>
 
-      <Button type="submit">Add Event</Button>
-    </form>
+<Button type="submit">
+  {event ? "Update Event" : "Add Event"}
+</Button>    </form>
   );
 }

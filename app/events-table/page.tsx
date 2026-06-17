@@ -10,9 +10,16 @@ import {
 } from "@/components/ui/sheet";
 import EventForm from "../../components/ui/forms/form-event";
 async function getData(): Promise<Event[]> {
-  const res = await fetch("http://localhost:3000/api/events", {
-    cache: "no-store",
-  });
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_BASE_URL}/api/events`,
+    {
+      cache: "no-store",
+    }
+  );
+
+  if (!res.ok) {
+    throw new Error("Failed to fetch events");
+  }
 
   const data = await res.json();
 
