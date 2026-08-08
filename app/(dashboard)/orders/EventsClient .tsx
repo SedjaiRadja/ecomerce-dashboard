@@ -11,7 +11,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 
-import EventForm from "../../components/ui/forms/form-event";
+import EventForm from "../../../components/ui/forms/form-event";
 export default function EventsClient({
   initialData,
 }: {

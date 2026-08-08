@@ -1,6 +1,6 @@
 import { columns, Event } from "./columns";
 import { DataTable } from "./data-table";
-import { Button } from "../../components/ui/button";
+import { Button } from "../../../components/ui/button";
 import {
   Sheet,
   SheetContent,
@@ -8,7 +8,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import EventForm from "../../components/ui/forms/form-event";
+import EventForm from "../../../components/ui/forms/form-event";
 async function getData(): Promise<Event[]> {
   const res = await fetch(
     `${process.env.NEXT_PUBLIC_BASE_URL}/api/events`,

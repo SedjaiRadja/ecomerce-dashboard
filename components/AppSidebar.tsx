@@ -1,32 +1,24 @@
 "use client";
 import {
-  SidebarGroupAction,
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
-  SidebarMenu,
   SidebarGroupLabel,
   SidebarHeader,
-  SidebarMenuBadge,
+  SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarSeparator,
 } from "./ui/sidebar";
+
 import {
-  Plus,
   Home,
-  Calendar,
-  CalendarDays,
-  Ticket,
-  Users,
-  ChartColumn,
-  BarChart3,
-  CalendarRange,
+  Plus,
+  Tags,
   ClipboardCheck,
   UsersRound,
-  Tags,
-  Search,
+  BarChart3,
   Settings,
   ChevronUp,
   User2,
@@ -56,15 +48,16 @@ const AppSidebar = () => {
       </SidebarHeader>
       <SidebarSeparator />
       <SidebarContent>
-        {/* Applications */}
+        {/* Dashboard */}
         <SidebarGroup>
-          <SidebarGroupLabel>Applications</SidebarGroupLabel>
+          <SidebarGroupLabel>Dashboard</SidebarGroupLabel>
           <SidebarContent>
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
-                  <Link href="/">
-                    <Home /> Home
+                  <Link href="/dashboard">
+                    <Home />
+                    Dashboard
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -72,22 +65,25 @@ const AppSidebar = () => {
           </SidebarContent>
         </SidebarGroup>
 
-        {/* Events */}
+        {/* Products */}
         <SidebarGroup>
-          <SidebarGroupLabel>Events</SidebarGroupLabel>
+          <SidebarGroupLabel>Products</SidebarGroupLabel>
           <SidebarContent>
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
-                  <Link href="/events-table">
-                    <Plus /> Add New Event
+                  <Link href="/products/new">
+                    <Plus />
+                    Add Product
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
+
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
-                  <Link href="/events-table">
-                    <CalendarRange /> See All Events
+                  <Link href="/products">
+                    <Tags />
+                    All Products
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -95,22 +91,59 @@ const AppSidebar = () => {
           </SidebarContent>
         </SidebarGroup>
 
-        {/* Category */}
+        {/* Categories */}
         <SidebarGroup>
-          <SidebarGroupLabel>Category</SidebarGroupLabel>
+          <SidebarGroupLabel>Categories</SidebarGroupLabel>
           <SidebarContent>
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
-                  <Link href="/categories">
-                    <Plus /> Add New Category
+                  <Link href="/categories/new">
+                    <Plus />
+                    Add Category
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
+
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
                   <Link href="/categories">
-                    <Tags /> See All Categories
+                    <Tags />
+                    All Categories
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarContent>
+        </SidebarGroup>
+
+        {/* Orders */}
+        <SidebarGroup>
+          <SidebarGroupLabel>Orders</SidebarGroupLabel>
+          <SidebarContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <Link href="/orders">
+                    <ClipboardCheck />
+                    All Orders
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarContent>
+        </SidebarGroup>
+
+        {/* Users */}
+        <SidebarGroup>
+          <SidebarGroupLabel>Users</SidebarGroupLabel>
+          <SidebarContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <Link href="/users">
+                    <UsersRound />
+                    All Users
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -120,12 +153,31 @@ const AppSidebar = () => {
 
         {/* Analytics */}
         <SidebarGroup>
+          <SidebarGroupLabel>Analytics</SidebarGroupLabel>
           <SidebarContent>
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
-                  <Link href="/analyticst">
-                    <BarChart3 /> Analytics
+                  <Link href="/analytics">
+                    <BarChart3 />
+                    Analytics
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarContent>
+        </SidebarGroup>
+
+        {/* Settings */}
+        <SidebarGroup>
+          <SidebarGroupLabel>Settings</SidebarGroupLabel>
+          <SidebarContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <Link href="/settings">
+                    <Settings />
+                    Settings
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -146,7 +198,7 @@ const AppSidebar = () => {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem>Account</DropdownMenuItem>
-                <DropdownMenuItem>Settings</DropdownMenuItem>
+
                 <SidebarSeparator />
                 <DropdownMenuItem variant="destructive">
                   Sign Out

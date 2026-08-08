@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { DataTable } from "./data-table";
 import { columns } from "./columns";
-import CategoryForm from "../../components/ui/forms/form-category";
+import CategoryForm from "../../../components/ui/forms/form-category";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
