@@ -1,52 +1,47 @@
-import { columns, Event } from "./columns";
+import { cookies } from "next/headers";
+import { columns, Order } from "./columns";
 import { DataTable } from "./data-table";
-import { Button } from "../../../components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
-import EventForm from "../../../components/ui/forms/form-event";
-async function getData(): Promise<Event[]> {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/api/events`,
-    {
-      cache: "no-store",
-    }
-  );
+
+async function getData(): Promise<Order[]> {
+  const cookieStore = await cookies();
+
+  const cookieHeader = cookieStore
+    .getAll()
+    .map((cookie) => `${cookie.name}=${cookie.value}`)
+    .join("; ");
+
+  const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/orders`, {
+    cache: "no-store",
+    headers: {
+      Cookie: cookieHeader,
+    },
+  });
+
+  const text = await res.text();
+
+  console.log("ORDERS STATUS:", res.status);
+  console.log("ORDERS RESPONSE:", text);
 
   if (!res.ok) {
-    throw new Error("Failed to fetch events");
+    throw new Error(`Failed to fetch orders: ${res.status} - ${text}`);
   }
 
-  const data = await res.json();
+  const data = JSON.parse(text);
 
-  return data.events || [];
+  return data.orders || [];
 }
 
-export default async function EventsPage() {
+export default async function OrdersPage() {
   const data = await getData();
 
   return (
     <div className="container mx-auto py-10">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Events ({data.length})</h1>
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button>Add Event</Button>
-          </SheetTrigger>
+      <div className="mb-6">
+        <p className="text-sm text-muted-foreground">Gestion des commandes</p>
 
-          <SheetContent className="overflow-y-auto">
-            <SheetHeader>
-              <SheetTitle>Add Event</SheetTitle>
-            </SheetHeader>
-
-            <EventForm />
-          </SheetContent>
-        </Sheet>
+        <h1 className="text-2xl font-bold">Orders ({data.length})</h1>
       </div>
+
       <DataTable columns={columns} data={data} />
     </div>
   );

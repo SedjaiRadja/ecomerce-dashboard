@@ -2,7 +2,14 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { cn } from "@/lib/utils";
+
+import {
+  Field,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -11,13 +18,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import {
-  Field,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 
 export function LoginForm({
   className,
@@ -27,15 +28,21 @@ export function LoginForm({
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Before fetch");
 
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_BASE_URL}/api/auth/login`,
-      {
+    setLoading(true);
+
+    try {
+      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+
+      console.log("LOGIN URL:", `${baseUrl}/api/auth/login`);
+
+      const res = await fetch(`${baseUrl}/api/auth/login`, {
         method: "POST",
-        credentials:"include",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
         },
@@ -43,37 +50,43 @@ export function LoginForm({
           email,
           password,
         }),
-      },
-    );
-console.log("After fetch");
-    const data = await res.json();
+      });
 
-console.log("After json");
+      const data = await res.json();
 
-router.push("/dashboard");
+      console.log("LOGIN RESPONSE:", data);
 
-console.log("After push");
+      if (!res.ok) {
+        alert(data.message || "Login failed");
+        return;
+      }
 
-if (!res.ok) {
-  alert(data.message || "Login failed");
-  return;
-}
-router.push("/dashboard");
+      router.push("/dashboard");
+    } catch (error) {
+      console.error("LOGIN ERROR:", error);
+      alert("Impossible de contacter le serveur.");
+    } finally {
+      setLoading(false);
+    }
   };
+
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card>
         <CardHeader>
           <CardTitle>Login to your account</CardTitle>
+
           <CardDescription>
             Enter your email below to login to your account
           </CardDescription>
         </CardHeader>
+
         <CardContent>
           <form onSubmit={handleSubmit}>
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="email">Email</FieldLabel>
+
                 <Input
                   id="email"
                   type="email"
@@ -83,9 +96,11 @@ router.push("/dashboard");
                   required
                 />
               </Field>
+
               <Field>
                 <div className="flex items-center">
                   <FieldLabel htmlFor="password">Password</FieldLabel>
+
                   <a
                     href="#"
                     className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
@@ -93,6 +108,7 @@ router.push("/dashboard");
                     Forgot your password?
                   </a>
                 </div>
+
                 <Input
                   id="password"
                   type="password"
@@ -101,8 +117,11 @@ router.push("/dashboard");
                   required
                 />
               </Field>
+
               <Field>
-                <Button type="submit">Login</Button>
+                <Button type="submit" disabled={loading}>
+                  {loading ? "Logging in..." : "Login"}
+                </Button>
 
                 <FieldDescription className="text-center">
                   Don&apos;t have an account? <a href="#">Sign up</a>
