@@ -76,8 +76,6 @@ export type Order = {
    API
 ========================================================= */
 
-const API_URL = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:5000";
-
 /* =========================================================
    STATUS LABELS
 ========================================================= */
@@ -124,10 +122,8 @@ async function updateOrderStatus(
   orderId: string,
   status: OrderStatus,
 ): Promise<void> {
-  const response = await fetch(`${API_URL}/api/orders/${orderId}`, {
+  const response = await fetch(`/api/orders/${orderId}`, {
     method: "PUT",
-
-    credentials: "include",
 
     headers: {
       "Content-Type": "application/json",
@@ -196,13 +192,9 @@ function OrderActions({ order }: { order: Order }) {
 
   const handleCancelOrder = async () => {
   try {
-    const response = await fetch(
-      `${API_URL}/api/orders/${order._id}`,
-      {
-        method: "DELETE",
-        credentials: "include",
-      },
-    );
+    const response = await fetch(`/api/orders/${order._id}`, {
+      method: "DELETE",
+    });
 
     const text = await response.text();
 

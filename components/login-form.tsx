@@ -36,13 +36,8 @@ export function LoginForm({
     setLoading(true);
 
     try {
-      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
-
-      console.log("LOGIN URL:", `${baseUrl}/api/auth/login`);
-
-      const res = await fetch(`${baseUrl}/api/auth/login`, {
+      const res = await fetch("/api/auth/login", {
         method: "POST",
-        credentials: "include",
         headers: {
           "Content-Type": "application/json",
         },
@@ -53,8 +48,6 @@ export function LoginForm({
       });
 
       const data = await res.json();
-
-      console.log("LOGIN RESPONSE:", data);
 
       if (!res.ok) {
         alert(data.message || "Login failed");

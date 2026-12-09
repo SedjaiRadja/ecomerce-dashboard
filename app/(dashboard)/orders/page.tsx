@@ -1,32 +1,16 @@
-import { cookies } from "next/headers";
 import { columns, Order } from "./columns";
 import { DataTable } from "./data-table";
+import { fetchBackendApi } from "@/lib/backend-api";
 
 async function getData(): Promise<Order[]> {
-  const cookieStore = await cookies();
-
-  const cookieHeader = cookieStore
-    .getAll()
-    .map((cookie) => `${cookie.name}=${cookie.value}`)
-    .join("; ");
-
-  const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/orders`, {
-    cache: "no-store",
-    headers: {
-      Cookie: cookieHeader,
-    },
-  });
-
-  const text = await res.text();
-
-  console.log("ORDERS STATUS:", res.status);
-  console.log("ORDERS RESPONSE:", text);
+  const res = await fetchBackendApi("/api/orders");
 
   if (!res.ok) {
+    const text = await res.text();
     throw new Error(`Failed to fetch orders: ${res.status} - ${text}`);
   }
 
-  const data = JSON.parse(text);
+  const data = await res.json();
 
   return data.orders || [];
 }
