@@ -19,7 +19,6 @@ import {
   ClipboardCheck,
   UsersRound,
   BarChart3,
-  Settings,
   ChevronUp,
   User2,
 } from "lucide-react";
@@ -91,32 +90,6 @@ const AppSidebar = () => {
           </SidebarContent>
         </SidebarGroup>
 
-        {/* Categories */}
-        <SidebarGroup>
-          <SidebarGroupLabel>Categories</SidebarGroupLabel>
-          <SidebarContent>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <Link href="/categories/new">
-                    <Plus />
-                    Add Category
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <Link href="/categories">
-                    <Tags />
-                    All Categories
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarContent>
-        </SidebarGroup>
-
         {/* Orders */}
         <SidebarGroup>
           <SidebarGroupLabel>Orders</SidebarGroupLabel>
@@ -168,22 +141,6 @@ const AppSidebar = () => {
           </SidebarContent>
         </SidebarGroup>
 
-        {/* Settings */}
-        <SidebarGroup>
-          <SidebarGroupLabel>Settings</SidebarGroupLabel>
-          <SidebarContent>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <Link href="/settings">
-                    <Settings />
-                    Settings
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarContent>
-        </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>

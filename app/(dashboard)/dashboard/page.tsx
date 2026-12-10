@@ -3,7 +3,7 @@ import AppPieChart from "../../../components/AppPieChart";
 import StatsCard from "../../../components/StatsCard";
 import { CardList } from "../../../components/CardList";
 
-import { Package, FolderOpen, ShoppingCart, Users } from "lucide-react";
+import { Package, ShoppingCart, Users } from "lucide-react";
 
 export default async function Home() {
   const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/dashboard`, {
@@ -16,7 +16,6 @@ export default async function Home() {
 
   const {
     totalProducts,
-    totalCategories,
     totalOrders,
     totalUsers,
     latestOrders,
@@ -26,19 +25,12 @@ export default async function Home() {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         <StatsCard
           title="Products"
           value={totalProducts}
           description="Products in database"
           icon={Package}
-        />
-
-        <StatsCard
-          title="Categories"
-          value={totalCategories}
-          description="Available categories"
-          icon={FolderOpen}
         />
 
         <StatsCard

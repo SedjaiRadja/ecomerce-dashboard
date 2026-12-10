@@ -1,5 +1,5 @@
 "use client";
-import { Moon, Settings, User, LogOut, Sun } from "lucide-react";
+import { Moon, User, LogOut, Sun } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "next-themes";
@@ -60,10 +60,6 @@ const Navbar = () => {
               <DropdownMenuItem>
                 <User className="h-[1.2rem] w-[1.2rem] mr-2" />
                 Profile
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <Settings className="h-[1.2rem] w-[1.2rem] mr-2" />
-                Settings
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
