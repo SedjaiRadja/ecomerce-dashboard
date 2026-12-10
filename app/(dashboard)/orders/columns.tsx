@@ -191,48 +191,36 @@ function OrderActions({ order }: { order: Order }) {
   ======================================================= */
 
   const handleCancelOrder = async () => {
-  try {
-    const response = await fetch(`/api/orders/${order._id}`, {
-      method: "DELETE",
-    });
+    try {
+      const response = await fetch(
+        `/api/orders/${encodeURIComponent(order._id)}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ status: "cancelled" }),
+        },
+      );
 
-    const text = await response.text();
+      const text = await response.text();
 
-    console.log(
-      "DELETE ORDER:",
-      response.status,
-    );
+      if (!response.ok) {
+        throw new Error(text || "Impossible d'annuler la commande.");
+      }
 
-    console.log(
-      "DELETE RESPONSE:",
-      text,
-    );
+      alert("Commande annulée et stock restauré avec succès.");
+      window.location.reload();
+    } catch (error) {
+      console.error("Cancel order error:", error);
 
-    if (!response.ok) {
-      throw new Error(
-        text ||
-          "Impossible de supprimer la commande.",
+      alert(
+        error instanceof Error
+          ? error.message
+          : "Impossible d'annuler la commande.",
       );
     }
-
-    alert(
-      "Commande supprimée avec succès.",
-    );
-
-    window.location.reload();
-  } catch (error) {
-    console.error(
-      "Delete order error:",
-      error,
-    );
-
-    alert(
-      error instanceof Error
-        ? error.message
-        : "Impossible de supprimer la commande.",
-    );
-  }
-};
+  };
 
   return (
     <DropdownMenu>
@@ -272,7 +260,9 @@ function OrderActions({ order }: { order: Order }) {
             {/* PENDING */}
 
             <DropdownMenuItem
-              disabled={order.status === "pending"}
+              disabled={
+                order.status === "pending" || order.status === "cancelled"
+              }
               onClick={() => handleUpdateStatus("pending")}
             >
               En attente
@@ -281,7 +271,9 @@ function OrderActions({ order }: { order: Order }) {
             {/* CONFIRMED */}
 
             <DropdownMenuItem
-              disabled={order.status === "confirmed"}
+              disabled={
+                order.status === "confirmed" || order.status === "cancelled"
+              }
               onClick={() => handleUpdateStatus("confirmed")}
             >
               Confirmée
@@ -290,7 +282,9 @@ function OrderActions({ order }: { order: Order }) {
             {/* SHIPPED */}
 
             <DropdownMenuItem
-              disabled={order.status === "shipped"}
+              disabled={
+                order.status === "shipped" || order.status === "cancelled"
+              }
               onClick={() => handleUpdateStatus("shipped")}
             >
               Expédiée
@@ -299,7 +293,9 @@ function OrderActions({ order }: { order: Order }) {
             {/* DELIVERED */}
 
             <DropdownMenuItem
-              disabled={order.status === "delivered"}
+              disabled={
+                order.status === "delivered" || order.status === "cancelled"
+              }
               onClick={() => handleUpdateStatus("delivered")}
             >
               Livrée
@@ -310,7 +306,7 @@ function OrderActions({ order }: { order: Order }) {
             {/* CANCELLED */}
 
             <DropdownMenuItem
-              disabled={order.status === "cancelled"}
+              disabled={order.status !== "pending"}
               onClick={() => handleUpdateStatus("cancelled")}
               className="text-red-600 focus:text-red-600"
             >
