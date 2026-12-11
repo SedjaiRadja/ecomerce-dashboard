@@ -1,9 +1,28 @@
+import { redirect } from "next/navigation";
+
 import { columns, Order } from "./columns";
 import { DataTable } from "./data-table";
-import { fetchBackendApi } from "@/lib/backend-api";
+import {
+  fetchBackendApi,
+  MissingAccessTokenError,
+} from "@/lib/backend-api";
 
 async function getData(): Promise<Order[]> {
-  const res = await fetchBackendApi("/api/orders");
+  let res: Response;
+
+  try {
+    res = await fetchBackendApi("/api/orders");
+  } catch (error) {
+    if (error instanceof MissingAccessTokenError) {
+      redirect("/login");
+    }
+
+    throw error;
+  }
+
+  if (res.status === 401) {
+    redirect("/login");
+  }
 
   if (!res.ok) {
     const text = await res.text();
