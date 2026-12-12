@@ -18,7 +18,6 @@ import {
   Tags,
   ClipboardCheck,
   UsersRound,
-  BarChart3,
   ChevronUp,
   User2,
 } from "lucide-react";
@@ -117,23 +116,6 @@ const AppSidebar = () => {
                   <Link href="/users">
                     <UsersRound />
                     All Users
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarContent>
-        </SidebarGroup>
-
-        {/* Analytics */}
-        <SidebarGroup>
-          <SidebarGroupLabel>Analytics</SidebarGroupLabel>
-          <SidebarContent>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <Link href="/analytics">
-                    <BarChart3 />
-                    Analytics
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
