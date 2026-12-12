@@ -21,16 +21,18 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-import type { Order } from "./columns";
-
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
+  searchPlaceholder?: string;
+  emptyMessage?: string;
 }
 
 export function DataTable<TData, TValue>({
   columns,
   data,
+  searchPlaceholder = "Rechercher une commande...",
+  emptyMessage = "Aucune commande trouvée.",
 }: DataTableProps<TData, TValue>) {
   const [filterValue, setFilterValue] = useState("");
 
@@ -49,99 +51,12 @@ export function DataTable<TData, TValue>({
     onGlobalFilterChange: setFilterValue,
 
     globalFilterFn: (row, _columnId, filterValue) => {
-      const search = String(filterValue)
+      const search = String(filterValue).toLowerCase().trim();
+      const searchableText = String(JSON.stringify(row.original) ?? "")
         .toLowerCase()
         .trim();
 
-      if (!search) {
-        return true;
-      }
-
-      const order = row.original as Order;
-
-      /*
-      |--------------------------------------------------------------------------
-      | INFORMATIONS CLIENT
-      |--------------------------------------------------------------------------
-      */
-
-      const firstName =
-        order.shippingAddress?.firstName || "";
-
-      const lastName =
-        order.shippingAddress?.lastName || "";
-
-      const customerName =
-        order.user?.name || "";
-
-      const email =
-        order.user?.email || "";
-
-      /*
-      |--------------------------------------------------------------------------
-      | INFORMATIONS LIVRAISON
-      |--------------------------------------------------------------------------
-      */
-
-      const phone =
-        order.shippingAddress?.phone || "";
-
-      const city =
-        order.shippingAddress?.city || "";
-
-      const wilaya =
-        order.shippingAddress?.wilaya || "";
-
-      const street =
-        order.shippingAddress?.street || "";
-
-      /*
-      |--------------------------------------------------------------------------
-      | INFORMATIONS COMMANDE
-      |--------------------------------------------------------------------------
-      */
-
-      const orderId = order._id || "";
-
-      const status = order.status || "";
-
-      /*
-      |--------------------------------------------------------------------------
-      | PRODUITS
-      |--------------------------------------------------------------------------
-      */
-
-      const products =
-        order.items
-          ?.map(
-            (item) =>
-              item.product?.name || ""
-          )
-          .join(" ") || "";
-
-      /*
-      |--------------------------------------------------------------------------
-      | TEXTE RECHERCHABLE
-      |--------------------------------------------------------------------------
-      */
-
-      const searchableText = `
-        ${firstName}
-        ${lastName}
-        ${customerName}
-        ${email}
-        ${phone}
-        ${city}
-        ${wilaya}
-        ${street}
-        ${orderId}
-        ${status}
-        ${products}
-      `
-        .toLowerCase()
-        .trim();
-
-      return searchableText.includes(search);
+      return !search || searchableText.includes(search);
     },
   });
 
@@ -151,11 +66,9 @@ export function DataTable<TData, TValue>({
 
       <div className="flex items-center py-4">
         <Input
-          placeholder="Rechercher une commande..."
+          placeholder={searchPlaceholder}
           value={filterValue}
-          onChange={(e) =>
-            setFilterValue(e.target.value)
-          }
+          onChange={(event) => setFilterValue(event.target.value)}
           className="max-w-sm"
         />
       </div>
@@ -218,7 +131,7 @@ export function DataTable<TData, TValue>({
                   colSpan={columns.length}
                   className="h-24 text-center"
                 >
-                  Aucune commande trouvée.
+                  {emptyMessage}
                 </TableCell>
               </TableRow>
             )}
